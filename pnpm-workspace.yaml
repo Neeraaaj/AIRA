@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  '#': true
+  enter: true
+  esbuild: true
+  pick: true
+  space,: true
+  then: true
+  with: true

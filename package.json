@@ -1,0 +1,7 @@
+{
+  "name": "AIRA",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter api dev"
+  }
+}
