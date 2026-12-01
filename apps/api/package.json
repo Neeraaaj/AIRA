@@ -3,9 +3,12 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "start": "node dist/server.js",
-    "agent:sync": "tsx scripts/sync-agent.ts"
+    "agent:sync": "tsx scripts/sync-agent.ts",
+    "agent:pull": "tsx scripts/pull-agent.ts",
+    "agent:last": "tsx scripts/last-call.ts",
+    "agent:latency": "tsx scripts/latency-report.ts"
   },
   "dependencies": {
     "@call/shared": "workspace:*",
