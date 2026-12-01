@@ -5,12 +5,17 @@ export const agentConfig = {
   conversation_config: {
     agent: {
       first_message:
-        "Hi, this is Aira, Neeraj's assistant. He can't take the call right now. May I know who's calling and what it's regarding?",
+          "Hi, this is Aira, {{owner_name}}'s assistant. They can't take the call right now. May I know who's calling and what it's regarding?",
       language: "en",
       prompt: {
         prompt: RECEPTIONIST_PROMPT,
-        llm: "claude-haiku-4-5",
+        llm: "qwen36-35b-a3b",
         temperature: 0.3,
+      },
+      dynamic_variables: {
+        dynamic_variable_placeholders: {
+          owner_name: "Neeraj",
+        },
       },
     },
     tts: {

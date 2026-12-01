@@ -8,7 +8,8 @@
     "agent:sync": "tsx scripts/sync-agent.ts",
     "agent:pull": "tsx scripts/pull-agent.ts",
     "agent:last": "tsx scripts/last-call.ts",
-    "agent:latency": "tsx scripts/latency-report.ts"
+    "agent:latency": "tsx scripts/latency-report.ts",
+    "agent:call": "tsx scripts/call-me.ts"
   },
   "dependencies": {
     "@call/shared": "workspace:*",

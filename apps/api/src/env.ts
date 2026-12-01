@@ -7,6 +7,8 @@ const EnvSchema = z.object({
   ELEVENLABS_API_KEY: z.string().min(1),
   ELEVENLABS_VOICE_ID: z.string().min(1),
   ELEVENLABS_AGENT_ID: z.string().optional(),
+  ELEVENLABS_PHONE_NUMBER_ID: z.string().startsWith("phnum_"),
+  MY_MOBILE: z.string().regex(/^\+\d{10,15}$/, "Use E.164, e.g. +919876543210"),
 });
 
 export const env = EnvSchema.parse(process.env);
