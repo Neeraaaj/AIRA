@@ -9,16 +9,22 @@
     "agent:pull": "tsx scripts/pull-agent.ts",
     "agent:last": "tsx scripts/last-call.ts",
     "agent:latency": "tsx scripts/latency-report.ts",
-    "agent:call": "tsx scripts/call-me.ts"
+    "agent:call": "tsx scripts/call-me.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
     "@call/shared": "workspace:*",
     "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
     "fastify": "^5.12.8",
+    "postgres": "^4.2.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

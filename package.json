@@ -3,5 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "pnpm --filter api dev"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
   }
 }

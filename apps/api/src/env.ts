@@ -11,6 +11,9 @@ const EnvSchema = z.object({
   MY_MOBILE: z.string().regex(/^\+\d{10,15}$/, "Use E.164, e.g. +919876543210"),
   TOOL_SECRET: z.string().min(16),
   ELEVENLABS_TOOL_CHECK_CONTACT_ID: z.string().optional(),
+  DATABASE_URL: z.string().url(),
+  ANTHROPIC_API_KEY: z.string().startsWith("sk-ant-"),
+  ELEVENLABS_WEBHOOK_SECRET: z.string().min(1),
 });
 
 export const env = EnvSchema.parse(process.env);
