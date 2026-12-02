@@ -1,6 +1,7 @@
 import Fastify from 'fastify'
 import {APP_NAME} from "@call/shared"
 import {env} from './env.js'
+import { toolRoutes } from './routes/tools.js';
 
 const app = Fastify({logger: true});
 
@@ -9,6 +10,7 @@ app.get('/health', async() => {
 });
 
 try {
+  await app.register(toolRoutes)
   await app.listen({ port: env.PORT, host: "0.0.0.0" });
 } catch (err) {
   app.log.error(err);

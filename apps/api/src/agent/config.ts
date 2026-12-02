@@ -1,4 +1,5 @@
 import { RECEPTIONIST_PROMPT } from "./prompt.js";
+import { env } from "../env.js";
 
 export const agentConfig = {
   name: "AIRA Receptionist (dev)",
@@ -9,8 +10,26 @@ export const agentConfig = {
       language: "en",
       prompt: {
         prompt: RECEPTIONIST_PROMPT,
-        llm: "qwen36-35b-a3b",
+        llm: "claude-haiku-5-5",
         temperature: 0.3,
+        tool_ids: env.ELEVENLABS_TOOL_CHECK_CONTACT_ID ? [env.ELEVENLABS_TOOL_CHECK_CONTACT_ID] : [],
+        end_call: {
+          type: "system",
+          name: "end_call",
+          description: "",
+          response_timeout_secs: 20,
+          disable_interruptions: false,
+          interruption_mode: "allow",
+          force_pre_tool_speech: false,
+          pre_tool_speech: "auto",
+          assignments: [],
+          tool_call_sound: null,
+          tool_call_sound_behavior: "auto",
+          tool_error_handling_mode: "auto",
+          params: {
+            system_tool_type: "end_call"
+          }
+      },
       },
       dynamic_variables: {
         dynamic_variable_placeholders: {
@@ -31,7 +50,7 @@ export const agentConfig = {
       },
     },
     conversation: {
-      max_duration_seconds: 180,
+      max_duration_seconds: 60,
     },
   },
 };

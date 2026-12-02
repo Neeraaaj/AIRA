@@ -16,7 +16,9 @@ if (!latest) throw new Error("No conversations yet. Run a test call first.");
 const convo = await get(`${BASE}/${latest.conversation_id}`);
 
 for (const turn of convo.transcript) {
+  const tools = turn.tool_calls?.length ? ` [TOOL CALL: ${turn.tool_calls.map((t: any) => t.tool_name).join(", ")}]` : "";
   const flag = turn.interrupted ? " [INTERRUPTED]" : "";
+  console.log(`[${turn.time_in_call_secs}s] ${turn.role}${flag}${tools}: ${turn.message ?? "(tool/no text)"}`);
   console.log(`[${turn.time_in_call_secs}s] ${turn.role}${flag}: ${turn.message ?? "(tool/no text)"}`);
   if (turn.conversation_turn_metrics) {
     console.log("   metrics:", JSON.stringify(turn.conversation_turn_metrics));
