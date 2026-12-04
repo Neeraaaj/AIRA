@@ -8,16 +8,13 @@ const URGENCY_COLORS: Record<CallSummary["urgency"], string> = {
   low: "#6B7280",
 };
 
-type Props = { summary: CallSummary };
+type Props = { summary: CallSummary; onPress: () => void };
 
-export function CallCard({ summary }: Props) {
+export function CallCard({ summary, onPress }: Props) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <Pressable
-      onPress={() => setExpanded((e) => !e)}
-      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
-    >
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}>
       <View style={styles.row}>
         <Text style={styles.name}>{summary.caller_name ?? "Unknown caller"}</Text>
         <View style={[styles.badge, { backgroundColor: URGENCY_COLORS[summary.urgency] }]}>
