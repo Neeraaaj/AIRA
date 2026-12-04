@@ -5,6 +5,7 @@ import { db } from "../db/client.js";
 import { calls } from "../db/schema.js";
 import { summarizeCall } from "../ai/summarize.js";
 import { env } from "../env.js";
+import {shouldNotify} from '../calls/policy.js';
 
 const TOLERANCE_SECS = 30 * 60;
 
@@ -77,7 +78,8 @@ async function processSummary(conversationId: string, transcript: any[], log: Fa
   try {
     const summary = await summarizeCall(transcript);
     await db.update(calls).set({ summary, status: "summarized" }).where(eq(calls.conversationId, conversationId));
-    log.info({ conversationId, summary }, "call summarized");
+    const notify = shouldNotify(summary);
+    log.info({ conversationId, notify, category: summary.category }, notify ? "would notify owner" : "silent call");
   } catch (err) {
     await db.update(calls).set({ status: "failed" }).where(eq(calls.conversationId, conversationId));
     log.error({ err, conversationId }, "summary failed");

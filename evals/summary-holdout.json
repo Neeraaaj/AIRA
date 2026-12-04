@@ -1,0 +1,163 @@
+
+[
+  {
+    "id": "service-enquiry-no-callback",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Hi, I'm calling to understand what services your company provides. Do you offer website development and digital marketing? I just wanted to get some basic information."
+      }
+    ],
+    "expect": {
+      "caller_name": null,
+      "category": "other",
+      "urgency": "low",
+      "callback_needed": false,
+      "callback_number": null
+    }
+  },
+  {
+    "id": "interested-customer-callback",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Hello, I'm Priya. I visited your website and I'm interested in your software services. Could someone from your team call me tomorrow to explain the pricing? My number is 9876543210."
+      }
+    ],
+    "expect": {
+      "caller_name": "Priya",
+      "category": "sales",
+      "urgency": "medium",
+      "callback_needed": true,
+      "callback_number": "9876543210"
+    }
+  },
+  {
+    "id": "existing-customer-technical-issue",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Hi, this is Rahul. Our company website has stopped loading since this morning. Customers are unable to access it. Please ask your technical team to look into this and call me back at 9811122233."
+      }
+    ],
+    "expect": {
+      "caller_name": "Rahul",
+      "category": "technical",
+      "urgency": "high",
+      "callback_needed": true,
+      "callback_number": "9811122233"
+    }
+  },
+  {
+    "id": "vendor-sales-pitch",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Hello, I'm Amit from Bright Solutions. We provide cloud hosting and IT infrastructure services. I'd like to speak with someone from your procurement team about a possible business partnership. You can reach me at 9898989898."
+      }
+    ],
+    "expect": {
+      "caller_name": "Amit",
+      "category": "sales",
+      "urgency": "low",
+      "callback_needed": false,
+      "callback_number": "9898989898"
+    }
+  },
+  {
+    "id": "urgent-meeting-reschedule",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Hi, this is Karan. I have a meeting scheduled with Neeraj in thirty minutes, but something urgent has come up. Please inform him that I won't be able to attend and ask him to call me as soon as possible. My number is 9876501234."
+      }
+    ],
+    "expect": {
+      "caller_name": "Karan",
+      "category": "other",
+      "urgency": "high",
+      "callback_needed": true,
+      "callback_number": "9876501234"
+    }
+  },
+  {
+    "id": "marathi-english-callback",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Namaskar, mi Sneha boltey. Mala tumchya services baddal mahiti havi hoti. Neeraj sir available astil tar tyanna sanga mala call karayla. My number is 9822001122."
+      }
+    ],
+    "expect": {
+      "caller_name": "Sneha",
+      "category": "other",
+      "urgency": "low",
+      "callback_needed": true,
+      "callback_number": "9822001122"
+    }
+  },
+  {
+    "id": "callback-number-not-provided",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Hello, this is Vikram. I wanted to discuss the pending website quotation with Neeraj. Please ask him to call me whenever he's free."
+      }
+    ],
+    "expect": {
+      "caller_name": "Vikram",
+      "category": "other",
+      "urgency": "low",
+      "callback_needed": true,
+      "callback_number": null
+    }
+  },
+  {
+    "id": "complaint-no-explicit-callback",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "I'm Meena. I've contacted your support team twice this week about an incorrect invoice, but nobody has resolved it yet. This is becoming frustrating. Please make sure someone looks into it."
+      }
+    ],
+    "expect": {
+      "caller_name": "Meena",
+      "category": "complaint",
+      "urgency": "medium",
+      "callback_needed": false,
+      "callback_number": null
+    }
+  },
+  {
+    "id": "personal-message-no-callback",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Hi, this is Arjun. I just wanted to let Neeraj know that I'll be reaching the office a little late today. Please pass on the message. Thanks."
+      }
+    ],
+    "expect": {
+      "caller_name": "Arjun",
+      "category": "other",
+      "urgency": "low",
+      "callback_needed": false,
+      "callback_number": null
+    }
+  },
+  {
+    "id": "callback-without-explicit-reason",
+    "transcript": [
+      {
+        "role": "user",
+        "message": "Hello, my name is Divya. I spoke with someone from your office last week. I have a few things to discuss with Neeraj. Could you please have him return my call today? My number is 9900012345."
+      }
+    ],
+    "expect": {
+      "caller_name": "Divya",
+      "category": "other",
+      "urgency": "medium",
+      "callback_needed": true,
+      "callback_number": "9900012345"
+    }
+  }
+]

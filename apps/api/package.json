@@ -11,7 +11,11 @@
     "agent:latency": "tsx scripts/latency-report.ts",
     "agent:call": "tsx scripts/call-me.ts",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "eval:calls": "tsx scripts/eval-calls.ts",
+    "eval:summary": "tsx scripts/eval-summary.ts summary-cases.json",
+    "eval:holdout": "tsx scripts/eval-summary.ts summary-holdout.json",
+    "test": "vitest run"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
@@ -26,6 +30,7 @@
     "@types/node": "^26.6.11",
     "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

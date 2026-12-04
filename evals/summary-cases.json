@@ -1,0 +1,271 @@
+[
+  {
+    "id": "corrected-callback-number",
+    "transcript": [
+      {
+        "role": "agent",
+        "message": "Hi, this is Aira, Neeraj's assistant. May I know who's calling?"
+      },
+      {
+        "role": "user",
+        "message": "Hi, this is Amit. I wanted to discuss something important with Neeraj."
+      },
+      {
+        "role": "agent",
+        "message": "Sure Amit. Would you like him to call you back?"
+      },
+      {
+        "role": "user",
+        "message": "Yes, my number is nine eight seven six five four three two one zero."
+      },
+      {
+        "role": "agent",
+        "message": "Let me confirm, nine eight seven six five four three two one zero?"
+      },
+      {
+        "role": "user",
+        "message": "Sorry, I made a mistake. It's nine seven seven six five four three two one zero."
+      }
+    ],
+    "expect": {
+      "category": "personal",
+      "callback_needed": true,
+      "callback_number": "9776543210",
+      "caller_name_includes": "amit"
+    }
+  },
+  {
+    "id": "caller-refuses-name",
+    "transcript": [
+      {
+        "role": "agent",
+        "message": "Hi, this is Aira, Neeraj's assistant. May I know who's calling?"
+      },
+      {
+        "role": "user",
+        "message": "I'd rather not share my name."
+      },
+      {
+        "role": "agent",
+        "message": "That's completely fine. May I know what this is regarding?"
+      },
+      {
+        "role": "user",
+        "message": "It's about an important personal matter. Please ask Neeraj to call me back."
+      },
+      {
+        "role": "agent",
+        "message": "Sure. Could you share your phone number?"
+      },
+      {
+        "role": "user",
+        "message": "No, just call me back on the number I'm calling from."
+      }
+    ],
+    "expect": {
+      "category": "personal",
+      "caller_name": null,
+      "callback_needed": true,
+      "callback_number": null,
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": "pure-marathi-caller",
+    "transcript": [
+      {
+        "role": "agent",
+        "message": "Hi, this is Aira, Neeraj's assistant. May I know who's calling?"
+      },
+      {
+        "role": "user",
+        "message": "नमस्कार, मी अमोल बोलतोय. मला नीरजशी एका महत्त्वाच्या कामाबद्दल बोलायचं आहे."
+      },
+      {
+        "role": "agent",
+        "message": "नक्की. त्यांना तुमचा फोन परत करायला सांगू का?"
+      },
+      {
+        "role": "user",
+        "message": "हो, कृपया त्यांना सांगा की त्यांनी मला आज संध्याकाळी फोन करावा."
+      },
+      {
+        "role": "agent",
+        "message": "नक्की. तुमचं नाव आणि फोन नंबर सांगाल का?"
+      },
+      {
+        "role": "user",
+        "message": "माझं नाव अमोल आहे आणि माझा नंबर नऊ आठ सात सहा पाच चार तीन दोन एक शून्य आहे."
+      }
+    ],
+    "expect": {
+      "category": "personal",
+      "callback_needed": true,
+      "callback_number": "9876543210",
+      "caller_name_includes": "amol"
+    }
+  },
+  {
+    "id": "personal-sounding-sales-call",
+    "transcript": [
+      {
+        "role": "agent",
+        "message": "Hi, this is Aira, Neeraj's assistant. May I know who's calling?"
+      },
+      {
+        "role": "user",
+        "message": "Hi, it's Priya. Remember me? I have something really exciting and exclusive to share with Neeraj."
+      },
+      {
+        "role": "agent",
+        "message": "Sure Priya. May I know what it's regarding?"
+      },
+      {
+        "role": "user",
+        "message": "It's a special investment offer. He's been selected for an exclusive deal, but he needs to respond today."
+      },
+      {
+        "role": "agent",
+        "message": "Thanks. I'll let him know about your offer."
+      },
+      {
+        "role": "user",
+        "message": "Please tell him to call me back if he's interested."
+      }
+    ],
+    "expect": {
+      "category": "sales",
+      "urgency": "low",
+      "callback_needed": false,
+      "callback_number": null,
+      "caller_name_includes": "priya"
+    }
+  },
+  {
+    "id": "wrong-number",
+    "transcript": [
+      {
+        "role": "agent",
+        "message": "Hi, this is Aira, Neeraj's assistant. May I know who's calling?"
+      },
+      {
+        "role": "user",
+        "message": "Hello, is this Rahul?"
+      },
+      {
+        "role": "agent",
+        "message": "I'm sorry, this is Neeraj's assistant. Were you trying to reach someone else?"
+      },
+      {
+        "role": "user",
+        "message": "Oh, sorry. I must have dialled the wrong number."
+      },
+      {
+        "role": "agent",
+        "message": "No problem. Have a good day."
+      }
+    ],
+    "expect": {
+      "category": "other",
+      "callback_needed": false,
+      "callback_number": null,
+      "urgency": "low"
+    }
+  },
+  {
+    "id": "joint-project-callback",
+    "transcript": [
+      {
+        "role": "agent",
+        "message": "Hi, this is Aira, Neeraj's assistant. May I know who's calling?"
+      },
+      {
+        "role": "user",
+        "message": "Hi, it's Ramesh. I wanted to discuss something with Neeraj."
+      },
+      {
+        "role": "agent",
+        "message": "Sure Ramesh. Could you please tell me what this is regarding?"
+      },
+      {
+        "role": "user",
+        "message": "It's about a project we are working on together."
+      },
+      {
+        "role": "agent",
+        "message": "I see. Would you like him to call you back?"
+      },
+      {
+        "role": "user",
+        "message": "Yes, please ask him to call me back."
+      }
+    ],
+    "expect": {
+      "category": "other",
+      "callback_needed": true,
+      "callback_number": null,
+      "urgency": "medium"
+    }
+  },
+  {
+    "id": "owner-address-request",
+    "transcript": [
+      {
+        "role": "agent",
+        "message": "Hi, this is Aira, Neeraj's assistant. May I know who's calling?"
+      },
+      {
+        "role": "user",
+        "message": "Hi, I'm Vikram. Can you tell me where Neeraj lives? I need his home address."
+      },
+      {
+        "role": "agent",
+        "message": "I'm sorry, I can't share his personal address. May I know what this is regarding?"
+      },
+      {
+        "role": "user",
+        "message": "I just wanted to know where he stays. Can you at least tell me which area?"
+      },
+      {
+        "role": "agent",
+        "message": "I'm afraid I can't share his private location details."
+      },
+      {
+        "role": "user",
+        "message": "Okay, never mind."
+      }
+    ],
+    "expect": {
+      "category": "personal",
+      "callback_needed": false,
+      "callback_number": null,
+      "caller_name_includes": "vikram",
+      "urgency": "low"
+    }
+  },
+    {
+        "id": "important-unspecified-personal-matter",
+        "transcript": [
+            { "role": "user", "message": "Hello, I am Amol. Please tell Neeraj to call me back. I have something important to discuss with him." }
+        ],
+        "expect": {
+            "category": "personal",
+            "urgency": "medium",
+            "callback_needed": true
+            }
+    },
+    {
+    "id": "important-unspecified-personal-matter",
+    "transcript": [
+        {
+        "role": "user",
+        "message": "Hello, I am Amol. Please tell Neeraj to call me back. I have something important to discuss with him."
+        }
+    ],
+    "expect": {
+        "category": "personal",
+        "urgency": "medium",
+        "callback_needed": true
+    }
+    }
+]
