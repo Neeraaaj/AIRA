@@ -9,3 +9,4 @@ allowBuilds:
   space,: true
   then: true
   with: true
+nodeLinker: hoisted
