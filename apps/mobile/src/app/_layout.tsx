@@ -1,6 +1,8 @@
 import "../global.css";
 import { Stack } from "expo-router";
 import { AuthProvider, useAuth } from "@/lib/auth";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+export const queryClient = new QueryClient();
 
 function RootNavigator() {
   const { session, isLoading } = useAuth();
@@ -22,8 +24,10 @@ function RootNavigator() {
 
 export default function RootLayout() {
   return (
-    <AuthProvider>
-      <RootNavigator />
-    </AuthProvider>
+    <QueryClientProvider client={queryClient}>
+      <AuthProvider>
+        <RootNavigator />
+      </AuthProvider>
+    </QueryClientProvider>
   );
 }

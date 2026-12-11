@@ -14,7 +14,10 @@ const res = await fetch("https://api.elevenlabs.io/v1/convai/twilio/outbound-cal
     agent_phone_number_id: env.ELEVENLABS_PHONE_NUMBER_ID,
     to_number: env.MY_MOBILE,
     conversation_initiation_client_data: {
-      dynamic_variables: { owner_name: ownerName },
+      dynamic_variables: { 
+        owner_name: ownerName,
+        owner_user_id: env.MY_USER_ID 
+      },
     },
   }),
 });

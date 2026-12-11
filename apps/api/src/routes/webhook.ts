@@ -60,6 +60,7 @@ export async function webhookRoutes(app: FastifyInstance) {
           : null,
         durationSecs: d.metadata?.call_duration_secs ?? null,
         transcript: d.transcript,
+        userId: vars.owner_user_id ?? null,
       })
       .onConflictDoNothing({ target: calls.conversationId })
       .returning({ id: calls.id });

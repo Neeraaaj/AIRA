@@ -1,18 +1,14 @@
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
-import { findCall } from "../../../lib/mock-calls";
+import { useCall } from "@/lib/queries";
+
 
 export default function CallDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const call = findCall(id);
+  const { data: call, isLoading, error } = useCall(id);
 
-  if (!call) {
-    return (
-      <View style={styles.center}>
-        <Text>Call not found.</Text>
-      </View>
-    );
-  }
+  if (isLoading) return <View className="flex-1 items-center justify-center"><ActivityIndicator /></View>;
+  if (error || !call) return <View className="flex-1 items-center justify-center"><Text>Call not found.</Text></View>;
 
   const s = call.summary;
 
@@ -31,6 +27,15 @@ export default function CallDetailScreen() {
           <Text style={styles.buttonText}>Call back {s.callback_number}</Text>
         </Pressable>
       )}
+
+      <View className="gap-2 mt-2">
+        <Text className="text-[13px] uppercase text-ink-subtle">Transcript</Text>
+        {call.transcript.filter((t) => t.message).map((t, i) => (
+          <View key={i} className={t.role === "agent" ? "self-start bg-surface rounded-card p-3 max-w-[85%]" : "self-end bg-primary rounded-card p-3 max-w-[85%]"}>
+            <Text className={t.role === "agent" ? "text-ink" : "text-white"}>{t.message}</Text>
+          </View>
+        ))}
+      </View>
     </ScrollView>
   );
 }

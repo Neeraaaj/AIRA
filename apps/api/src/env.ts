@@ -14,6 +14,8 @@ const EnvSchema = z.object({
   DATABASE_URL: z.string().url(),
   ANTHROPIC_API_KEY: z.string().startsWith("sk-ant-"),
   ELEVENLABS_WEBHOOK_SECRET: z.string().min(1),
+  MY_USER_ID: z.string().uuid(),
+  SUPABASE_URL: z.string().url(),
 });
 
 export const env = EnvSchema.parse(process.env);

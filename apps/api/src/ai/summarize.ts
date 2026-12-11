@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-import { CallSummary } from "@call/shared";
+import { CallSummary } from "@call/shared/src/call-summary.js";
 import { env } from "../env.js";
 
 const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
